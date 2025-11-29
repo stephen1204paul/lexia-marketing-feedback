@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__serena__list_dir",
+      "Bash(laravel new:*)",
+      "Bash(composer require:*)",
+      "Bash(php artisan jetstream:install:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(php artisan:*)",
+      "Bash(composer dump-autoload:*)",
+      "mcp__serena__get_symbols_overview",
+      "mcp__serena__find_symbol"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "serena"
+  ]
+}
