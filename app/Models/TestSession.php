@@ -65,6 +65,11 @@ class TestSession extends Model
         return $this->hasMany(MouseEvent::class, 'session_id');
     }
 
+    public function fixations(): HasMany
+    {
+        return $this->hasMany(EyeFixation::class, 'session_id');
+    }
+
     public function isCompleted(): bool
     {
         return $this->status === 'completed';

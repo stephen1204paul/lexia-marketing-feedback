@@ -13,7 +13,9 @@ use Intervention\Image\Laravel\Facades\Image;
 class AssetService
 {
     protected string $disk = 'assets';
+
     protected int $thumbnailWidth = 400;
+
     protected int $thumbnailHeight = 300;
 
     public function upload(UploadedFile $file, Team $team, User $user, array $attributes = []): Asset
@@ -41,12 +43,14 @@ class AssetService
         return Asset::create([
             'team_id' => $team->id,
             'user_id' => $user->id,
+            'parent_asset_id' => $attributes['parent_asset_id'] ?? null,
             'name' => $name,
             'type' => $type,
             'file_path' => $filePath,
             'thumbnail_path' => $thumbnailPath,
             'metadata' => $metadata,
             'status' => 'pending',
+            'goal_type' => $attributes['goal_type'] ?? null,
         ]);
     }
 
@@ -58,11 +62,13 @@ class AssetService
         return Asset::create([
             'team_id' => $team->id,
             'user_id' => $user->id,
+            'parent_asset_id' => $attributes['parent_asset_id'] ?? null,
             'name' => $name,
             'type' => 'url',
             'original_url' => $url,
             'metadata' => ['url' => $url],
             'status' => 'pending',
+            'goal_type' => $attributes['goal_type'] ?? null,
         ]);
     }
 
@@ -83,7 +89,7 @@ class AssetService
 
     public function getUrl(Asset $asset): ?string
     {
-        if (!$asset->file_path) {
+        if (! $asset->file_path) {
             return null;
         }
 
@@ -92,7 +98,7 @@ class AssetService
 
     public function getThumbnailUrl(Asset $asset): ?string
     {
-        if (!$asset->thumbnail_path) {
+        if (! $asset->thumbnail_path) {
             return null;
         }
 
@@ -122,12 +128,13 @@ class AssetService
     protected function generateFilename(UploadedFile $file): string
     {
         $extension = $file->getClientOriginalExtension();
-        return Str::uuid() . '.' . $extension;
+
+        return Str::uuid().'.'.$extension;
     }
 
     protected function getDirectory(Team $team): string
     {
-        return 'teams/' . $team->id;
+        return 'teams/'.$team->id;
     }
 
     protected function extractMetadata(UploadedFile $file, string $filePath): array
@@ -164,12 +171,12 @@ class AssetService
             $fullPath = Storage::disk($this->disk)->path($filePath);
 
             // Generate thumbnail filename
-            $thumbnailFilename = 'thumb_' . basename($filePath);
-            $thumbnailPath = $directory . '/thumbnails/' . $thumbnailFilename;
+            $thumbnailFilename = 'thumb_'.basename($filePath);
+            $thumbnailPath = $directory.'/thumbnails/'.$thumbnailFilename;
 
             // Ensure thumbnail directory exists
-            $thumbnailDir = Storage::disk($this->disk)->path($directory . '/thumbnails');
-            if (!is_dir($thumbnailDir)) {
+            $thumbnailDir = Storage::disk($this->disk)->path($directory.'/thumbnails');
+            if (! is_dir($thumbnailDir)) {
                 mkdir($thumbnailDir, 0755, true);
             }
 
@@ -181,6 +188,7 @@ class AssetService
             return $thumbnailPath;
         } catch (\Exception $e) {
             report($e);
+
             return null;
         }
     }
@@ -188,6 +196,7 @@ class AssetService
     public function updateStatus(Asset $asset, string $status): Asset
     {
         $asset->update(['status' => $status]);
+
         return $asset->fresh();
     }
 }

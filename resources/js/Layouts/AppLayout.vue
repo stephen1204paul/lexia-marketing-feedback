@@ -6,6 +6,7 @@ import Banner from '@/Components/Banner.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
+import NotificationBell from '@/Components/NotificationBell.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 
 defineProps({
@@ -33,7 +34,7 @@ const logout = () => {
 
         <Banner />
 
-        <div class="min-h-screen bg-gray-100">
+        <div class="min-h-screen bg-gray-50 dark:bg-gray-950">
             <nav class="bg-white border-b border-gray-100">
                 <!-- Primary Navigation Menu -->
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,10 +52,22 @@ const logout = () => {
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
+                                <NavLink :href="route('assets.index')" :active="route().current('assets.*')">
+                                    Assets
+                                </NavLink>
+                                <NavLink :href="route('tests.index')" :active="route().current('tests.*')">
+                                    Tests
+                                </NavLink>
+                                <NavLink :href="route('assets.portfolio')" :active="route().current('assets.portfolio')">
+                                    Portfolio
+                                </NavLink>
                             </div>
                         </div>
 
                         <div class="hidden sm:flex sm:items-center sm:ms-6">
+                            <!-- Notification Bell -->
+                            <NotificationBell />
+
                             <div class="ms-3 relative">
                                 <!-- Teams Dropdown -->
                                 <Dropdown v-if="$page.props.jetstream.hasTeamFeatures" align="right" width="60">
@@ -194,6 +207,15 @@ const logout = () => {
                         <ResponsiveNavLink :href="route('dashboard')" :active="route().current('dashboard')">
                             Dashboard
                         </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('assets.index')" :active="route().current('assets.*')">
+                            Assets
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('tests.index')" :active="route().current('tests.*')">
+                            Tests
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('assets.portfolio')" :active="route().current('assets.portfolio')">
+                            Portfolio
+                        </ResponsiveNavLink>
                     </div>
 
                     <!-- Responsive Settings Options -->
@@ -274,8 +296,8 @@ const logout = () => {
             </nav>
 
             <!-- Page Heading -->
-            <header v-if="$slots.header" class="bg-white shadow">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <header v-if="$slots.header" class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+                <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
                     <slot name="header" />
                 </div>
             </header>

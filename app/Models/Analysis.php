@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** @property array|null $improvement_suggestions */
 class Analysis extends Model
 {
     use HasFactory;
@@ -17,15 +18,25 @@ class Analysis extends Model
         'asset_id',
         'test_id',
         'type',
+        'model',
         'status',
         'results',
         'processing_time_ms',
         'overall_score',
+        'goal_score',
+        'rating',
+        'rating_notes',
+        'improvement_suggestions',
     ];
 
-    protected $casts = [
-        'results' => 'array',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'results' => 'array',
+            'rating' => 'integer',
+            'improvement_suggestions' => 'array',
+        ];
+    }
 
     public function asset(): BelongsTo
     {
@@ -40,6 +51,11 @@ class Analysis extends Model
     public function feedbackItems(): HasMany
     {
         return $this->hasMany(FeedbackItem::class)->orderBy('order');
+    }
+
+    public function generatedImages(): HasMany
+    {
+        return $this->hasMany(GeneratedImage::class);
     }
 
     public function criticalItems(): HasMany
